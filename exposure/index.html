@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://dns.google https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Exposure snapshot · check what’s public · Axiom</title>
+<meta name="description" content="See what your own website and public GitHub projects show to others, with a list of what to fix first.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">Before you share</p>
+  <h1>Exposure snapshot</h1>
+  <p class="lead">See what your website and public GitHub projects show to others. Start with the most important fix.</p>
+  <ul class="promise"><li>Public information only</li><li>No changes made</li><li>No account or tracking</li></ul>
+  <p class="notice">Check only your own domain and, if you add it, your own GitHub account. This tool doesn’t verify ownership or sign in for you.</p>
+
+  <form id="scope-form" autocomplete="off" novalidate>
+    <label class="f" for="domain">Your public domain</label>
+    <input type="text" id="domain" placeholder="example.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="300" aria-describedby="domain-hint" required>
+    <p class="hint" id="domain-hint">Use the exact name, like <code>example.com</code> or <code>www.example.com</code>. Leave out <code>https://</code> and any path.</p>
+    <label class="f" for="username">Your GitHub username <span class="hint">(optional)</span></label>
+    <input type="text" id="username" placeholder="your-name" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="80">
+    <label class="check" for="own"><input id="own" type="checkbox" required> I own this domain and, if entered, this GitHub account.</label>
+    <div class="row">
+      <button class="btn" type="submit">Review my check</button>
+      <button class="btn ghost" type="button" id="clear">Clear</button>
+    </div>
+  </form>
+  <noscript><p>This check needs JavaScript to read the lookups and process headers on this device.</p></noscript>
+
+  <section class="card hidden" id="review" aria-labelledby="review-title">
+    <h2 class="eyebrow" id="review-title" tabindex="-1">What will be looked up</h2>
+    <ul class="exposure-value" id="destinations"></ul>
+    <p id="privacy">Google Public DNS and GitHub can see the requests they receive and your internet address. Axiom does not receive or save the results. Pasted headers stay on this device.</p>
+    <div class="row">
+      <button type="button" class="btn" id="lookup" aria-describedby="destinations privacy">Look up public info</button>
+      <button type="button" class="btn ghost hidden" id="cancel">Cancel lookup</button>
+    </div>
+  </section>
+  <p id="status" role="status" tabindex="-1"></p>
+
+  <section id="results" class="hidden exposure-value" aria-labelledby="fix-title">
+    <h2 id="fix-title" tabindex="-1">What to fix first</h2>
+    <p class="hint" id="coverage"></p>
+    <ol class="steps" id="steps"></ol>
+    <div id="details"></div>
+  </section>
+
+  <section id="header-check" class="hidden" aria-labelledby="header-title">
+    <h2 id="header-title">Check website headers <span class="hint">(optional)</span></h2>
+    <p>Browsers often hide another site’s public security headers from this page. Get the public response from your own site and paste it here. You can do this without running the lookups above.</p>
+    <details class="notice">
+      <summary>How to get headers from your own public website</summary>
+      <p>On a Mac or Linux computer, run the following line in Terminal only if this is your public site. It asks for the HTTPS headers at the home page, not the page itself. It doesn’t sign in or follow redirects.</p>
+      <p class="exposure-value"><code id="header-command"></code></p>
+      <p>If you’re on a phone or don’t use Terminal, ask your web host for the complete public HTTPS response headers from a <code>HEAD</code> request to this exact address. Don’t use a signed-in page.</p>
+    </details>
+    <form id="header-form" autocomplete="off">
+      <label class="f" for="headers">Public response headers</label>
+      <textarea id="headers" maxlength="16001" placeholder="HTTP/2 200" autocapitalize="off" spellcheck="false" aria-describedby="header-hint"></textarea>
+      <p id="header-hint" class="hint">Copy from the line that starts with HTTP through the blank line after the last header. Paste only public response headers, not cookies or login details. You may remove any <code>Set-Cookie</code> lines. Your paste is read locally and cleared when you check it.</p>
+      <div class="row"><button class="btn" type="submit">Check pasted headers</button></div>
+    </form>
+  </section>
+
+  <h2>What this check can tell you</h2>
+  <p>See public address and mail records (MX, SPF and DMARC) for the exact name you entered. This does not check mail delivery, test whether someone can fake your mail or check every setting.</p>
+  <p>GitHub is a small sample: from the first 20 recently updated public repos, it skips forks and checks up to 5 that you own. It looks at up to 10 recent commits from each repo’s default branch. It hides the part before the @ sign and skips addresses linked to other GitHub accounts. An unlinked address may belong to a different contributor. Private repos, other branches and older commits aren’t checked.</p>
+  <p>This is a snapshot of what was checked, not a guarantee that your site or projects are safe.</p>
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>

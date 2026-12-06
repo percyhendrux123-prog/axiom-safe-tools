@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Safe tools for messages, calls, photos and installs · Axiom</title>
-<meta name="description" content="Free tools for panic calls, scary messages, photos and install commands. No account, no tracking. Public package lookups happen only when you ask.">
+<title>Safe tools for messages, photos, installs and websites · Axiom</title>
+<meta name="description" content="Free tools for panic calls, scary messages, photos, install commands and your public website. No account, no tracking. Public lookups happen only when you ask.">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -45,11 +45,17 @@
       <span class="for">Paste an npm or pip install command. Check for missing or lookalike names before you run it.</span>
       <span class="go">Check package names</span>
     </a>
+    <a class="tool" href="exposure/">
+      <span class="eyebrow">Before you share</span>
+      <span class="name">Exposure snapshot</span>
+      <span class="for">See what your own website and public GitHub projects show to others, and what to fix first.</span>
+      <span class="go">Check my public info</span>
+    </a>
   </div>
 
   <h2 id="promise">How these stay private</h2>
   <ol class="steps">
-    <li><b>Your messages, photos and full install commands stay on your device.</b> Package check sends only the names you approve to npm or PyPI, and only after you ask. The other tools don’t send anything.</li>
+    <li><b>Your messages, photos, full install commands and pasted headers stay on your device.</b> Only after you ask, Package check sends approved names to npm or PyPI. Exposure snapshot looks up your approved domain at Google Public DNS and, if you entered your own username, samples your public projects at GitHub.</li>
     <li><b>No account, no tracking.</b> No sign-up, no ads, no cookies, no analytics.</li>
     <li><b>No AI deciding for you.</b> Second look uses fixed rules, so a clever message can't talk it into a different answer. Photo Safe tells you plainly what it can and can't see.</li>
   </ol>

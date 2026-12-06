@@ -1,6 +1,6 @@
 # Axiom safe tools
 
-Free tools for people who aren't technical. Each one is a plain web page that runs on your own phone or computer. No account, no tracking, and no Axiom back end. Only Package check makes outside requests, and only if you ask.
+Free tools for people who aren't technical. Each one is a plain web page that runs on your own phone or computer. No account, no tracking, and no Axiom back end. Only Package check and Exposure snapshot make outside requests, and only if you ask.
 
 | Tool | For | What it does |
 |---|---|---|
@@ -8,10 +8,11 @@ Free tools for people who aren't technical. Each one is a plain web page that ru
 | **Second look** (`check/`) | A scary text or email | Paste it. Fixed rules (not AI) flag pressure to hurry, money asks, look-alike senders and links, secrecy, code and password asks, fake authorities, "family on a new number", remote access and surprise prizes, then show one safe next step. The same message always gets the same answer, and nothing written in the message can change the rules. |
 | **Photo Safe** (`photo/`) | Before you post | Shows what the photo file gives away (exact location, date, camera, owner name or serial), lets you cover anything in view with solid boxes, and saves a clean copy. It has no image recognition, so it says so and walks you through a checklist instead of guessing. |
 | **Package check** (`package/`) | Before you install | Paste one npm or pip install command. Review the extracted names locally, then ask npm or PyPI whether those names exist. Shows age and npm download counts when available, warns about lookalikes of common names, and tells you how to check the right name. |
+| **Exposure snapshot** (`exposure/`) | Your own website and public repos | Review and approve a public record lookup, optionally sample your own public GitHub repos for email/hostnames in commits, and check a pasted HTTPS response. Shows what to fix first. |
 
 ## How the privacy promise is kept
 
-- Every page has `default-src 'none'`. All pages except Package check also have `connect-src 'none'`. Package check can connect only to `registry.npmjs.org`, `api.npmjs.org` and `pypi.org`. It sends approved names with no credentials or referrer, rejects redirects, and does not send or save the pasted command.
+- Every page has `default-src 'none'`. Pages without optional lookups have `connect-src 'none'`. Package check can connect only to `registry.npmjs.org`, `api.npmjs.org` and `pypi.org`; Exposure snapshot can connect only to `dns.google` and `api.github.com`. Both require an explicit second tap, use no credentials or referrer, reject redirects, and do not send or save pasted text. Google receives only the domain record queries. Optional GitHub requests use the entered username and the returned names of sampled owned public repos. Pasted headers are read in the browser and cleared after analysis; no server-side scanner or relay.
 - No third-party scripts, fonts, analytics or cookies. The one font (Cinzel, SIL OFL) is self-hosted.
 - The Pause card is saved only in the browser's local storage on that device, under one key, and can be deleted from the page.
 - Photo Safe cleans JPEG and PNG files without re-compressing them (it removes the hidden blocks and anything tucked after the picture). When you cover a spot, or the photo needs turning, it redraws the picture instead, which leaves every hidden detail behind. Either way it re-reads the saved copy and tells you what, if anything, is left.
@@ -23,12 +24,13 @@ Free tools for people who aren't technical. Each one is a plain web page that ru
 - Photo Safe can't see what's in the picture, can't stop an app from knowing where you are when you post, and can't take a photo back once shared.
 - Package check looks at up to 8 directly named public packages per command. It rejects custom sources, files, links, compound commands and syntax it doesn't understand. It does not check versions, dependencies, source code or whether the package is safe. The lookalike list is intentionally small; fewer than 100 downloads per week or an age under 30 days are caution signals, not proof of wrongdoing.
 - npm dates come from the [public registry](https://registry.npmjs.org/); counts are from its [download API](https://github.com/npm/registry/blob/main/docs/download-counts.md). PyPI dates are the earliest file upload visible in its [Index API](https://docs.pypi.org/api/index-api/), not necessarily the project's first release. [PyPI doesn't expose download counts in its package APIs](https://docs.pypi.org/api/json/); the [separate dataset](https://packaging.python.org/en/latest/guides/analyzing-pypi-package-downloads/) needs a Google account/project, so this tool doesn't query it.
+- Exposure snapshot is for your own domain and account only; ownership is self-attested, not verified. DNS checks the entered name, not every subdomain or inherited mail policy. GitHub lists up to 20 recently pushed public repos and checks up to 5 owned non-forks from that list, with at most 10 commits per default branch. Email names are hidden, and unlinked addresses aren't attributed to the owner. The header check needs a user-supplied response because browsers can't reliably see arbitrary sites' security headers. It checks what was pasted, not the whole site or whether settings work. It does not follow redirects or run the displayed command for you.
 - The rules and wording are written for US readers (FTC reporting link, US bank habits).
 
 ## Run it locally
 
 ```
-npm test           # all offline tests, including package parsing, scoring and registry fixtures
+npm test           # all offline tests, including package, DNS, GitHub and header fixtures
 npm run preview    # serves on http://127.0.0.1:8907
 ```
 

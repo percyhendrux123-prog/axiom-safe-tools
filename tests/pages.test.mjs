@@ -5,7 +5,11 @@ import { join } from 'node:path';
 import { cleanCard, telHref, saveCard, loadCard, KEY } from '../lib/pausecard.js';
 
 const root = new URL('..', import.meta.url).pathname;
-const pages = ['index.html', 'pause/index.html', 'photo/index.html', 'check/index.html', 'package/index.html'];
+const pages = ['index.html', 'pause/index.html', 'photo/index.html', 'check/index.html', 'package/index.html', 'exposure/index.html'];
+const publicOrigins = {
+  'package/index.html': 'https://registry.npmjs.org https://api.npmjs.org https://pypi.org',
+  'exposure/index.html': 'https://dns.google https://api.github.com',
+};
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 function walk(dir, out = []) {
@@ -21,8 +25,7 @@ test('every page limits network sends to its explicit allowlist', () => {
   for (const p of pages) {
     const h = read(p);
     assert.match(h, /Content-Security-Policy/, p);
-    assert.equal(h.match(/\bconnect-src ([^;]+)/)?.[1], p === 'package/index.html'
-      ? 'https://registry.npmjs.org https://api.npmjs.org https://pypi.org' : "'none'", p);
+    assert.equal(h.match(/\bconnect-src ([^;]+)/)?.[1], publicOrigins[p] ?? "'none'", p);
     assert.match(h, /default-src 'none'/, p);
     assert.match(h, /form-action 'none'/, p);
   }
@@ -33,6 +36,16 @@ test('the home page links to Package check and discloses public lookups', () => 
   assert.match(home, /href="package\/"/);
   assert.match(home, /only after you ask/i);
   assert.match(read('package/index.html'), /Only look up names you know are public/);
+});
+
+test('Exposure snapshot is discoverable and discloses its ownership and public-only scope', () => {
+  assert.match(read('index.html'), /href="exposure\/"/);
+  const page = read('exposure/index.html');
+  assert.match(page, /public information only/i);
+  assert.match(page, /only your own domain/i);
+  assert.match(page, /Google Public DNS/);
+  assert.match(page, /pasted headers stay on this device/i);
+  assert.match(page, /id="own"[^>]*type="checkbox"/);
 });
 
 test('no page or script loads anything from another site', () => {
