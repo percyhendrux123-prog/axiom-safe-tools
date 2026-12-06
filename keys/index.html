@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Key leash · cap AI spending and check your files · Axiom</title>
+<meta name="description" content="Check the spending caps on your AI access keys and look for exposed secrets in files you own. No uploads or key values to enter.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="keys.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">Before a key leaks</p>
+  <h1>Key leash</h1>
+  <p class="lead">Put a spending cap on each AI access key. Then check your own files for values that might have been left in the open.</p>
+  <ul class="promise"><li>Names, not key values</li><li>No uploads</li><li>No account or tracking</li></ul>
+  <noscript><p class="notice">Turn on JavaScript to use the checklist and scan. Files are checked in this browser, not on a server.</p></noscript>
+
+  <section aria-labelledby="checklist-title">
+    <h2 id="checklist-title">1. List keys by name only</h2>
+    <ol class="steps">
+      <li>In the provider’s own dashboard, look at the names of your active API keys. Don’t reveal or copy the secret values. Find the project, workspace or team that pays for each key.</li>
+      <li>Add a row here for each key. Pick a provider and what the key is for. We make a numbered name, so there’s nowhere to paste a value.</li>
+      <li>Use each row’s link to check the actual cap. A spending alert or a request limit is not a cap. Leave the box unchecked if you can’t confirm that paid requests will stop.</li>
+    </ol>
+    <p class="hint">You check the provider settings yourself. This page can’t see or change your account. The checklist resets when you leave or reload.</p>
+    <div id="checklist" hidden>
+      <div class="key-picks">
+        <div><label class="f" for="provider">AI provider</label><select id="provider" autocomplete="off"></select></div>
+        <div><label class="f" for="purpose">What the key is for</label>
+          <select id="purpose" autocomplete="off"><option>Live app</option><option>Testing</option><option>Automation</option><option>Other use</option></select>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="add">Add key name</button>
+        <button type="button" class="btn ghost" id="clear-keys" disabled>Clear list</button>
+      </div>
+      <p id="key-status" role="status">No keys listed.</p>
+      <ul id="key-list" class="key-list"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="scan-title">
+    <h2 id="scan-title">2. Scan a folder you own</h2>
+    <p>Choose a project folder or select a few files. To check your own public GitHub repo, use a local copy or go to your repo on GitHub and choose <b>Code → Download ZIP</b>. Unzip it first, then choose that folder. The scan doesn’t send, save or change your files.</p>
+    <p class="hint" id="scan-limits">Checks selected plain UTF-8 text files up to 512 KiB each, up to 1,000 files and 32 MiB read in total. In folder mode it skips <code>.git</code> and <code>node_modules</code>. It doesn’t inspect Git history or unopened archives. Lists up to 100 matching lines. No matches doesn’t mean a folder is safe.</p>
+    <div id="scan-controls" hidden>
+      <label class="check"><input id="owns-files" type="checkbox" autocomplete="off"> These files are mine to scan.</label>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+      <input id="files" type="file" multiple hidden>
+      <div class="row">
+        <button type="button" class="btn" id="pick-folder" aria-describedby="scan-limits" disabled>Choose a folder</button>
+        <button type="button" class="btn ghost" id="pick-files" aria-describedby="scan-limits" disabled>Choose files</button>
+        <button type="button" class="btn ghost" id="clear-scan" disabled>Clear scan</button>
+      </div>
+      <p id="scan-status" role="status"></p>
+      <div id="scan-report" class="result caution" hidden>
+        <h3>Possible exposed values</h3>
+        <ul id="findings" class="found key-wrap"></ul>
+        <p>Review the file on your device. If a file name is hidden, select one file at a time to narrow it down. If a real key was exposed, revoke it at the provider and replace it. Deleting it from the current file won’t revoke it or remove older copies.</p>
+      </div>
+    </div>
+  </section>
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>
