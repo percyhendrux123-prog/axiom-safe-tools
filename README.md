@@ -10,7 +10,7 @@ Free tools for people who aren't technical. Each one is a plain web page that ru
 | **Package check** (`package/`) | Before you install | Paste one npm or pip install command. Review the extracted names locally, then ask npm or PyPI whether those names exist. Shows age and npm download counts when available, warns about lookalikes of common names, and tells you how to check the right name. |
 | **Exposure snapshot** (`exposure/`) | Your own website and public repos | Review and approve a public record lookup, optionally sample your own public GitHub repos for email/hostnames in commits, and check a pasted HTTPS response. Shows what to fix first. |
 | **Key leash** (`keys/`) | AI keys and your own files | Give each key a numbered name, confirm a spending cap in the provider’s dashboard, and scan a local folder or unpacked snapshot of your own public repo. Findings show file and line with the entire value hidden. |
-| **Clean agent browser** (`browser/`) | Before an AI agent clicks for you | Three steps for Chrome, Safari on Mac, or Edge: make a separate profile, sign out of bank and email, and turn off payment access. Finish with a manual self-check. |
+| **Clean agent browser** (`browser/`) | Before an AI agent clicks for you | Three steps for Chrome, Safari on Mac, or Edge: make a separate profile, sign out of bank and email, and turn off payment autofill, then check the agent can’t pay. Finish with a manual self-check. |
 | **Memory check-up** (`memory/`) | Your AI assistant’s saved memories | Find the memory settings in ChatGPT, Claude or Gemini. Paste selected entries to get line numbers and fixed-rule reasons for phrases that sound like instructions. |
 
 ## How the privacy promise is kept

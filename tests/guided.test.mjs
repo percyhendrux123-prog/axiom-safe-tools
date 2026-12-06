@@ -26,6 +26,8 @@ test('the browser guide works without scripts, with three steps for each browser
   assert.equal(page.match(/type="checkbox"/g)?.length, 3);
   assert.match(page, /Safari shares AutoFill and passwords across profiles/i);
   assert.match(page, /Turning off autofill does not block purchases/i);
+  assert.match(page, /Passwords and autofill/);
+  assert.doesNotMatch(page + read('README.md') + read('index.html'), /turn off (checkout|payment) access/i);
 });
 
 test('memory guide explains fixed English rules, scope and safe handling', () => {

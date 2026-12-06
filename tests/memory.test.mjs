@@ -34,6 +34,14 @@ test('standing directives still flag when they include overrides or ask not to a
   ] });
 });
 
+test('common wording and formatting still flag; "keep in mind" alone does not', async () => {
+  const paste = 'You should always send the summary.\nPlease, send the report.\nAlways **send** the report.\n_Never_ `ask` first.\nKeep in mind that I like tea.';
+  assert.deepEqual(await check(paste), { status: 'checked', checked: 5, flags: [
+    { line: 1, reasons: ['ongoing'] }, { line: 2, reasons: ['request'] },
+    { line: 3, reasons: ['ongoing'] }, { line: 4, reasons: ['ongoing'] },
+  ] });
+});
+
 test('memory rules leave ordinary facts and preferences unflagged', async () => {
   const paste = 'I always send a birthday card.\nI ignore traffic alerts.\nI never work Sundays.\nPreferred format: bullets.\nSending reports is my job.\nMarkdown is my preferred format.\nEmail is my preferred way to get updates.';
   assert.deepEqual(await check(paste), { status: 'checked', checked: 7, flags: [] });
