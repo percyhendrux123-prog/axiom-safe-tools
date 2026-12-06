@@ -1,4 +1,4 @@
-# Axiom safe tools
+# Axiom Safe Tools
 
 Free tools for people who aren't technical. Each one is a plain web page that runs on your own phone or computer. No account, no tracking, and no Axiom back end. Only Package check and Exposure snapshot make outside requests, and only if you ask.
 

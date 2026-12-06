@@ -1,4 +1,4 @@
-/* Axiom safe tools. Ink, stone, brass. Big type, phone first. */
+/* Axiom Safe Tools. Ink, stone, brass. Big type, phone first. */
 @font-face { font-family: "Cinzel"; src: url("fonts/Cinzel.ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
 :root {
   --ink: #121316; --stone: #F1EDE4; --grey: #5E5B55; --hair: #C9C2B4; --brass: #8A6D3B; --brass-light: #B89A62;
