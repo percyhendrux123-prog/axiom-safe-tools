@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Clean agent browser · Axiom</title>
+<meta name="description" content="Set up a separate browser profile for your AI agent, keep bank and email accounts out, and turn off checkout access.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/guided.css">
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">Before you hand over the browser</p>
+  <h1>Clean agent browser</h1>
+  <p class="lead">If you let an AI agent click and type for you, give it a browser profile of its own. A profile is a separate set of browser settings and website sign-ins.</p>
+  <ul class="promise"><li>Three steps</li><li>No account or tracking</li></ul>
+
+  <section aria-labelledby="browsers-title">
+    <h2 id="browsers-title">Pick your computer’s browser</h2>
+    <p>Use the new profile whenever the agent browses for you. Menu names can vary by version.</p>
+    <details class="card guide">
+      <summary>Chrome</summary>
+      <ol class="steps" role="list">
+        <li><b>Make a profile just for the agent.</b> Open the profile icon at the top right → <b>Add Chrome profile</b>. Continue without an account, skip any import, and name it <b>Agent only</b>.
+          <p class="hint"><b>What to look for:</b> A round profile icon beside the three-dot menu. In the new window, that icon’s menu shows <b>Agent only</b>.</p></li>
+        <li><b>Keep bank and email signed out.</b> In <b>Agent only</b>, leave your bank and webmail signed out. Don’t connect either account to the agent through its own settings, either.
+          <p class="hint"><b>What to look for:</b> A sign-in screen, not an inbox or account balance. Don’t enter any login details to test it.</p></li>
+        <li><b>Turn off saved payments.</b> Go to <b>Settings → Autofill and passwords → Payment methods</b> and turn off <b>Save and fill payment methods</b>. Check that the new profile doesn’t list saved cards.
+          <p class="hint"><b>What to look for:</b> A switch beside <b>Save and fill payment methods</b>, in the off position.</p></li>
+      </ol>
+    </details>
+    <details class="card guide">
+      <summary>Safari on Mac</summary>
+      <ol class="steps" role="list">
+        <li><b>Make a profile just for the agent.</b> In Safari 17 or newer, go to <b>Safari → Settings → Profiles</b>. Choose <b>Start Using Profiles</b> or <b>+</b> and create <b>Agent only</b>. Open <b>File → New Agent only Window</b>.
+          <p class="hint"><b>What to look for:</b> The profile name and symbol at the left of the toolbar.</p></li>
+        <li><b>Keep bank and email signed out.</b> Don’t sign in to either in the new profile or connect either to the agent. Safari shares AutoFill and passwords across profiles. In <b>Safari → Settings → AutoFill</b>, uncheck <b>User names and passwords</b> if you use Safari for the agent.
+          <p class="hint"><b>What to look for:</b> No inbox or balance in this profile, and an empty checkbox beside <b>User names and passwords</b>.</p></li>
+        <li><b>Turn off saved payments.</b> In the same <b>AutoFill</b> tab, uncheck <b>Credit cards</b>. That change affects all Safari profiles. Apple Pay is separate; don’t give the agent access to it. If you can’t keep saved logins or payment options out, use a separate Chrome or Edge profile instead.
+          <p class="hint"><b>What to look for:</b> An empty checkbox beside <b>Credit cards</b>. This is not an Apple Pay switch.</p></li>
+      </ol>
+    </details>
+    <details class="card guide">
+      <summary>Edge</summary>
+      <ol class="steps" role="list">
+        <li><b>Make a profile just for the agent.</b> Open the profile icon → <b>Set up a new profile</b> → <b>Personal</b> → <b>Start without your data</b> → <b>Confirm and start browsing</b>. Skip any import and name the profile <b>Agent only</b>.
+          <p class="hint"><b>What to look for:</b> The person icon near the top of the window. Its menu shows which profile is open.</p></li>
+        <li><b>Keep bank and email signed out.</b> In <b>Agent only</b>, leave your bank and webmail signed out. Don’t connect either account to the agent through its own settings, either.
+          <p class="hint"><b>What to look for:</b> A sign-in screen, not an inbox or account balance. Don’t enter any login details to test it.</p></li>
+        <li><b>Turn off saved payments.</b> In <b>Settings</b>, search for <b>payment</b> and open <b>Payment methods</b>. In some versions it’s under <b>Wallet → Settings</b>. Turn off <b>Save and fill payment info</b> if shown and check that the new profile doesn’t list saved cards.
+          <p class="hint"><b>What to look for:</b> A switch for saving and filling payment details, in the off position.</p></li>
+      </ol>
+    </details>
+    <p class="notice"><b>Turning off autofill does not block purchases.</b> In the agent’s own settings, turn off buying, checkout and payment permissions. Disconnect shopping and payment accounts, and stay signed out of stores that remember your card. If the agent can’t be confined to the new profile or you can’t keep it from paying, use it for suggestions only, without browser control.</p>
+  </section>
+
+  <section aria-labelledby="check-title">
+    <h2 id="check-title">Check before you start</h2>
+    <p class="hint">Mark only what you checked yourself. This guide doesn’t inspect or change your settings. A profile isn’t a security barrier if the agent can switch profiles or control the rest of your computer.</p>
+    <label class="check"><input type="checkbox" autocomplete="off"> The agent can use only the separate profile, not my everyday windows or other apps.</label>
+    <label class="check"><input type="checkbox" autocomplete="off"> My bank and email are signed out here and aren’t connected to the agent.</label>
+    <label class="check"><input type="checkbox" autocomplete="off"> Payment autofill is off, and the agent can’t use saved cards, shop accounts or checkout tools.</label>
+  </section>
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>

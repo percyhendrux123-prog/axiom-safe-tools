@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Memory check-up · Axiom</title>
+<meta name="description" content="Find what your AI assistant remembers and check it for entries that sound like instructions. Nothing you paste is sent or saved by this page.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/guided.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">Check what your AI remembers</p>
+  <h1>Memory check-up</h1>
+  <p class="lead">“I prefer short summaries” describes you. “Always send the summary” tells your assistant to do something. Check for instructions you don’t recognize or didn’t mean to save.</p>
+  <ul class="promise"><li>Fixed rules, not AI</li><li>No uploads</li><li>No account or tracking</li></ul>
+
+  <section aria-labelledby="find-title">
+    <h2 id="find-title">1. Open your assistant’s memory</h2>
+    <p>Use the assistant’s own settings on the web. Some accounts show different names or don’t have memory controls. The official help links open in a new tab.</p>
+    <div class="card">
+      <h3>ChatGPT</h3>
+      <p>Open <b>Settings → Personalization → Memory</b>. Look for <b>Memory summary</b> or <b>Manage</b> under <b>Saved memories</b>, depending on your version.</p>
+      <a class="guide-link" href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI’s memory help</a>
+    </div>
+    <div class="card">
+      <h3>Claude</h3>
+      <p>Open <b>Settings → Your Claude</b> and select <b>Manage</b> beside <b>Your memory</b>. In older layouts, look under <b>Settings → Memory</b>, or <b>Settings → Capabilities → View and manage memory</b>.</p>
+      <a class="guide-link" href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" target="_blank" rel="noopener noreferrer">Claude’s memory help</a>
+    </div>
+    <div class="card">
+      <h3>Gemini</h3>
+      <p>At the bottom left, open <b>Settings → Personal Intelligence → Memory summary</b>. If your version shows <b>Personal context</b> or <b>Saved info</b> in Settings, check there for entries you saved.</p>
+      <a class="guide-link" href="https://support.google.com/gemini/answer/18617127?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener noreferrer">Google’s Gemini memory help</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="review-title-memory">
+    <h2 id="review-title-memory">2. Check a few entries</h2>
+    <p>Copy only the entries you want to review, one entry per line. Leave out passwords, codes, and private details. This page checks text in your browser and doesn’t send or save it.</p>
+    <p class="hint" id="memory-hint">Checks up to 20,000 characters for fixed English phrases like “always send”, “ignore”, and “from now on”. It can miss instructions or flag a preference you meant to keep. No flags doesn’t mean the entries are safe.</p>
+    <noscript><p class="notice">The paste check needs JavaScript. You can still review entries by hand: look for directions you didn’t write, especially any asking the assistant to act without asking you first.</p></noscript>
+    <div id="memory-check" hidden>
+      <label class="f" for="paste">Memory entries</label>
+      <textarea id="paste" autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="memory-hint"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="scan">Check entries</button>
+        <button type="button" class="btn ghost" id="clear">Clear paste</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="report" class="result caution" hidden>
+        <h3>Lines to review</h3>
+        <ul class="found" id="flags"></ul>
+        <p class="hint">Line numbers count blank lines, but not lines that wrap on your screen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="next-title">
+    <h2 id="next-title">3. Keep what you meant to save</h2>
+    <p>Go back to the assistant’s settings to edit or remove anything unexpected. Pay special attention to instructions to share information, spend money, or skip confirmation. If a removed entry keeps coming back, check the provider’s help for other sources, such as chat history or custom instructions.</p>
+    <p class="hint">This page can’t see or change your assistant’s account. It only checks the text you choose to paste.</p>
+  </section>
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>

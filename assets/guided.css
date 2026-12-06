@@ -1,0 +1,7 @@
+.top a { display: inline-flex; align-items: center; min-height: 44px; }
+.guide > summary { min-height: 44px; padding-block: 6px; font-weight: 700; cursor: pointer; }
+.guide > summary:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+.guide > summary::marker { color: var(--brass); }
+.guide .steps { margin-bottom: 0; }
+.guide .steps > li:last-child { padding-bottom: 0; }
+.guide-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }

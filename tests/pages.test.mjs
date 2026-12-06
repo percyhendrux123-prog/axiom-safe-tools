@@ -6,6 +6,12 @@ import { cleanCard, telHref, saveCard, loadCard, KEY } from '../lib/pausecard.js
 
 const root = new URL('..', import.meta.url).pathname;
 const pages = ['index.html', 'pause/index.html', 'photo/index.html', 'check/index.html', 'package/index.html', 'exposure/index.html'];
+pages.push('browser/index.html', 'memory/index.html');
+const memoryHelp = [
+  'https://help.openai.com/en/articles/8590148-memory-in-chatgpt',
+  'https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context',
+  'https://support.google.com/gemini/answer/18617127?hl=en&amp;co=GENIE.Platform%3DDesktop',
+];
 const publicOrigins = {
   'package/index.html': 'https://registry.npmjs.org https://api.npmjs.org https://pypi.org',
   'exposure/index.html': 'https://dns.google https://api.github.com',
@@ -51,9 +57,18 @@ test('Exposure snapshot is discoverable and discloses its ownership and public-o
   assert.match(page, /id="own"[^>]*type="checkbox"/);
 });
 
+test('memory provider help links are exact click-only anchors', () => {
+  const page = read('memory/index.html');
+  const links = [...page.matchAll(/<a class="guide-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">/g)];
+  assert.deepEqual(links.map((link) => link[1]), memoryHelp);
+});
+
 test('no page or script loads anything from another site', () => {
   for (const f of walk(root).filter((f) => /\.(html|js|css|webmanifest)$/.test(f))) {
-    const s = readFileSync(f, 'utf8');
+    let s = readFileSync(f, 'utf8');
+    if (f === join(root, 'memory/index.html')) {
+      for (const url of memoryHelp) s = s.replace(`<a class="guide-link" href="${url}" target="_blank" rel="noopener noreferrer">`, '<a>');
+    }
     assert.doesNotMatch(s, /(src|href)\s*=\s*["']https?:/i, f);
     assert.doesNotMatch(s, /url\(\s*["']?https?:/i, f);
     assert.doesNotMatch(s, /\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource)\s*\(/, f);
