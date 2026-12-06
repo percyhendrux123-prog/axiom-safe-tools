@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Pause card · for a panic call · Axiom</title>
+<meta name="description" content="A code word and callback numbers you set before anything goes wrong, plus three lines to say when a scary call comes. Stays on your phone.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pause">
+<meta name="theme-color" content="#121316">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="pause.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">For a panic call</p>
+  <h1>Pause card</h1>
+  <p class="lead">A call can now sound exactly like your grandson, your daughter or your boss. Voices are easy to copy. The fix is old and simple: a word only your people know, and numbers you saved before anything went wrong.</p>
+  <p><button class="btn block" id="open-now" type="button">A scary call is happening now</button></p>
+
+  <h2>1. Set it up once</h2>
+  <p>About five minutes. Do it on a calm day.</p>
+
+  <label class="f" for="word">Your code word</label>
+  <input type="text" id="word" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: blue kettle">
+  <p class="hint">Pick something you'd never post online: not a pet's name, your street or your team. Two plain words work well.</p>
+
+  <label class="f">Numbers you trust</label>
+  <p class="hint">The people who might be in trouble, and your bank. Copy each number from your contacts or the back of your card, not from a message.</p>
+  <ul class="numbers" id="nums"></ul>
+  <div class="row"><button class="btn ghost" type="button" id="add-num">Add another number</button></div>
+
+  <div class="row">
+    <button class="btn" type="button" id="save">Save on this phone</button>
+    <button class="btn ghost" type="button" id="wipe">Delete it all</button>
+  </div>
+  <p class="hint" id="save-note">Saved only in this browser, on this phone. Nothing is sent anywhere.</p>
+
+  <h2>2. Tell your people</h2>
+  <ol class="steps">
+    <li><b>Share the word face to face</b>, or on a call you made yourself. Not by text or email.</li>
+    <li><b>Agree on the rule:</b> anyone who calls asking for money or help gets asked for the word, and gets called back.</li>
+    <li><b>For a small office:</b> no payment and no change of bank details happens on a call, text or email alone. Call back on the number in your own files, and have a second person approve.</li>
+  </ol>
+
+  <h2>3. When a scary call comes</h2>
+  <div class="card ink">
+    <p class="eyebrow">Say this</p>
+    <ol class="script">
+      <li>"What's our word?"</li>
+      <li>"I'm going to hang up and call you right back."</li>
+      <li>"I don't send money or codes on a call I didn't make."</li>
+    </ol>
+  </div>
+  <p>Then call back on a number from your card, never one the caller gives you. A real emergency will still be real in five minutes.</p>
+
+  <h2>4. Keep it close</h2>
+  <h3>Put it on your home screen</h3>
+  <p><b>iPhone:</b> in Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.<br>
+  <b>Android:</b> in Chrome, tap the three dots, then <b>Add to Home screen</b>.</p>
+  <p>The new <b>Pause</b> icon opens straight to the steps above, with your numbers ready to tap.</p>
+  <h3>Print a wallet card</h3>
+  <label class="check" for="print-word"><input type="checkbox" id="print-word"><div><b>Print my code word on the card</b><span>Leave this off to write it in by hand. A card in a lost wallet shouldn't give your word away.</span></div></label>
+  <div class="row"><button class="btn ghost" type="button" id="print">Print the card</button></div>
+
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+
+  <section class="print-card" id="print-card" aria-hidden="true">
+    <h1>Pause card</h1>
+    <p><b>Our word:</b></p>
+    <div class="line" id="print-word-line"></div>
+    <p><b>Say:</b></p>
+    <ol>
+      <li>"What's our word?"</li>
+      <li>"I'm going to hang up and call you right back."</li>
+      <li>"I don't send money or codes on a call I didn't make."</li>
+    </ol>
+    <p><b>Call back only on these numbers:</b></p>
+    <div id="print-nums"></div>
+    <p>A real emergency will still be real in five minutes.</p>
+  </section>
+</main>
+
+<div class="now hidden" id="now" role="dialog" aria-modal="true" aria-labelledby="now-title">
+  <div class="in">
+    <h1 id="now-title" tabindex="-1">Pause.</h1>
+    <p class="lead">You don't have to decide anything on this call.</p>
+    <ol class="script">
+      <li>"What's our word?"</li>
+      <li>"I'm going to hang up and call you right back."</li>
+      <li>"I don't send money or codes on a call I didn't make."</li>
+    </ol>
+    <h2 id="now-word-h">Your word</h2>
+    <p><button class="btn" type="button" id="show-word">Show my word</button> <span id="now-word" class="hidden"></span></p>
+    <h2>Call back on a number you saved</h2>
+    <ul class="numbers" id="now-nums"></ul>
+    <p id="now-empty" class="hidden">You haven't saved numbers here yet. Hang up and call the person on the number already in your contacts.</p>
+    <p>A real emergency will still be real in five minutes.</p>
+    <p><button class="btn" type="button" id="close-now">Close</button></p>
+  </div>
+</div>
+</body>
+</html>

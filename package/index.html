@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://registry.npmjs.org https://api.npmjs.org https://pypi.org; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Package check · check before you install · Axiom</title>
+<meta name="description" content="Check the names in an npm or pip install command before you run it. Nothing is installed. Only the names you approve go to the public package site.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="package.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">Before you install</p>
+  <h1>Package check</h1>
+  <p class="lead">Did an AI or a guide give you an install command? Check whether the package names exist and look like the names you meant to use.</p>
+  <ul class="promise"><li>Nothing is installed</li><li>No account or tracking</li></ul>
+
+  <form id="package-form" autocomplete="off" novalidate>
+    <label class="f" for="command">Install command</label>
+    <textarea id="command" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="command-hint" placeholder="npm install lodash"></textarea>
+    <p id="command-hint" class="hint">Paste one npm or pip install command with up to 8 names. For example: <code>pip install requests</code>.</p>
+    <div class="row">
+      <button class="btn" type="submit">Review names</button>
+      <button class="btn ghost" type="button" id="clear">Clear</button>
+    </div>
+  </form>
+  <noscript><p>This check needs JavaScript to read the command on your device.</p></noscript>
+  <section id="review" class="card hidden" aria-labelledby="review-title">
+    <h2 id="review-title" class="eyebrow" tabindex="-1">Names to look up</h2>
+    <ul id="names" class="package-name"></ul>
+    <p id="destination"></p>
+    <p id="disclosure">Only look up names you know are public. The package site can see those names and your internet address. The full command and version choices stay on your device.</p>
+    <button type="button" class="btn" id="lookup" aria-describedby="destination disclosure">Look up public names</button>
+  </section>
+  <p id="status" role="status" tabindex="-1"></p>
+  <section id="out" aria-label="Package results"></section>
+
+  <h2>What this check can tell you</h2>
+  <p>See whether a name is listed, how long it’s been visible, and how many times it was downloaded when available. npm gives a count for the last 7 days. PyPI (used by pip) doesn’t provide counts through its public package list.</p>
+  <p>A name that looks like a common one might be a typo or a copy. This check compares against a short list, so it can miss copies. It doesn’t look inside the software, check exact versions or see what else the command might install. Your own settings may point to a different source. Old or popular does not mean safe.</p>
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Axiom safe tools
+
+Free tools for people who aren't technical. Each one is a plain web page that runs on your own phone or computer. No account, no tracking, and no Axiom back end. Only Package check makes outside requests, and only if you ask.
+
+| Tool | For | What it does |
+|---|---|---|
+| **Pause card** (`pause/`) | A panic call | Set a family or office code word and save the numbers you trust before anything goes wrong. When a scary call comes, one tap shows three lines to say and your numbers, ready to call back. Prints as a wallet card. Add it to your home screen and the icon opens straight to the steps. |
+| **Second look** (`check/`) | A scary text or email | Paste it. Fixed rules (not AI) flag pressure to hurry, money asks, look-alike senders and links, secrecy, code and password asks, fake authorities, "family on a new number", remote access and surprise prizes, then show one safe next step. The same message always gets the same answer, and nothing written in the message can change the rules. |
+| **Photo Safe** (`photo/`) | Before you post | Shows what the photo file gives away (exact location, date, camera, owner name or serial), lets you cover anything in view with solid boxes, and saves a clean copy. It has no image recognition, so it says so and walks you through a checklist instead of guessing. |
+| **Package check** (`package/`) | Before you install | Paste one npm or pip install command. Review the extracted names locally, then ask npm or PyPI whether those names exist. Shows age and npm download counts when available, warns about lookalikes of common names, and tells you how to check the right name. |
+
+## How the privacy promise is kept
+
+- Every page has `default-src 'none'`. All pages except Package check also have `connect-src 'none'`. Package check can connect only to `registry.npmjs.org`, `api.npmjs.org` and `pypi.org`. It sends approved names with no credentials or referrer, rejects redirects, and does not send or save the pasted command.
+- No third-party scripts, fonts, analytics or cookies. The one font (Cinzel, SIL OFL) is self-hosted.
+- The Pause card is saved only in the browser's local storage on that device, under one key, and can be deleted from the page.
+- Photo Safe cleans JPEG and PNG files without re-compressing them (it removes the hidden blocks and anything tucked after the picture). When you cover a spot, or the photo needs turning, it redraws the picture instead, which leaves every hidden detail behind. Either way it re-reads the saved copy and tells you what, if anything, is left.
+
+## Limits
+
+- Pause card can't tell you who is really calling and can't stop a call. It only helps if you set it up before the scary call comes, and it is saved only on the phone or computer where you made it (clearing the browser or switching phones loses it, so print the card too).
+- Second look catches common tricks, not every trick. "No warning signs" never means safe.
+- Photo Safe can't see what's in the picture, can't stop an app from knowing where you are when you post, and can't take a photo back once shared.
+- Package check looks at up to 8 directly named public packages per command. It rejects custom sources, files, links, compound commands and syntax it doesn't understand. It does not check versions, dependencies, source code or whether the package is safe. The lookalike list is intentionally small; fewer than 100 downloads per week or an age under 30 days are caution signals, not proof of wrongdoing.
+- npm dates come from the [public registry](https://registry.npmjs.org/); counts are from its [download API](https://github.com/npm/registry/blob/main/docs/download-counts.md). PyPI dates are the earliest file upload visible in its [Index API](https://docs.pypi.org/api/index-api/), not necessarily the project's first release. [PyPI doesn't expose download counts in its package APIs](https://docs.pypi.org/api/json/); the [separate dataset](https://packaging.python.org/en/latest/guides/analyzing-pypi-package-downloads/) needs a Google account/project, so this tool doesn't query it.
+- The rules and wording are written for US readers (FTC reporting link, US bank habits).
+
+## Run it locally
+
+```
+npm test           # all offline tests, including package parsing, scoring and registry fixtures
+npm run preview    # serves on http://127.0.0.1:8907
+```
+
+`scripts/make_fixtures.py` rebuilds the test photos (a public landmark and made-up names). `scripts/shots.mjs` takes preview screenshots at 390 and 1440 wide with Playwright.
+
+## License
+
+MIT, © 2026 P. K. Stewart. Cinzel font: SIL Open Font License (`assets/fonts/OFL-Cinzel.txt`).

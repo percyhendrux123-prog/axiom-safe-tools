@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Second look · check a scary message · Axiom</title>
+<meta name="description" content="Paste a text or email. Fixed rules, not AI, point out the tricks scammers use and show the one safe next step. Nothing is sent anywhere.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="check.js"></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
+<main>
+  <p class="eyebrow">For a scary message</p>
+  <h1>Second look</h1>
+  <p class="lead">Got a text or email that makes your heart race? Paste it here before you reply, pay or tap a link.</p>
+  <ul class="promise"><li>Checked on this device</li><li>Nothing is sent or saved</li><li>Fixed rules, not AI</li></ul>
+
+  <form id="form" novalidate>
+    <label class="f" for="from">Who it says it's from <span class="small">(optional)</span></label>
+    <input type="text" id="from" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The name, email or number it came from">
+    <label class="f" for="text">The message</label>
+    <textarea id="text" placeholder="Paste the message here"></textarea>
+    <div class="row">
+      <button class="btn" type="submit">Check it</button>
+      <button class="btn ghost" type="button" id="clear">Clear</button>
+    </div>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <h2>Why no AI?</h2>
+  <p>An AI can be talked into things, and scammers write messages to do exactly that. Second look uses fixed rules instead. The same message always gets the same answer, and nothing written in the message can change the rules.</p>
+  <p>The trade-off: rules catch common tricks, not every trick. No warning signs does not mean safe.</p>
+
+  <h2>If money or a code already went out</h2>
+  <ol class="steps">
+    <li>Call your bank now, on the number on the back of your card.</li>
+    <li>Change the password for any account you gave away, starting with email.</li>
+    <li>Report it at <b>reportfraud.ftc.gov</b>. Anyone who calls offering to get your money back for a fee is a second scam.</li>
+  </ol>
+
+  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
+</main>
+</body>
+</html>
