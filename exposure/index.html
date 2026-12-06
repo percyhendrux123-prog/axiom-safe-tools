@@ -39,7 +39,7 @@
   <section class="card hidden" id="review" aria-labelledby="review-title">
     <h2 class="eyebrow" id="review-title" tabindex="-1">What will be looked up</h2>
     <ul class="exposure-value" id="destinations"></ul>
-    <p id="privacy">Google Public DNS and GitHub can see the requests they receive and your internet address. Axiom does not receive or save the results. Pasted headers stay on this device.</p>
+    <p id="privacy">Enter only a name that is already public on the internet. Don’t enter an internal or unpublished name: these lookups send it to Google. Google Public DNS and GitHub can see the requests they receive and your internet address. Axiom does not receive the results, and this page doesn’t save your inputs or results. Pasted headers stay on this device.</p>
     <div class="row">
       <button type="button" class="btn" id="lookup" aria-describedby="destinations privacy">Look up public info</button>
       <button type="button" class="btn ghost hidden" id="cancel">Cancel lookup</button>
@@ -72,8 +72,8 @@
   </section>
 
   <h2>What this check can tell you</h2>
-  <p>See public address and mail records (MX, SPF and DMARC) for the exact name you entered. This does not check mail delivery, test whether someone can fake your mail or check every setting.</p>
-  <p>GitHub is a small sample: from the first 20 recently updated public repos, it skips forks and checks up to 5 that you own. It looks at up to 10 recent commits from each repo’s default branch. It hides the part before the @ sign and skips addresses linked to other GitHub accounts. An unlinked address may belong to a different contributor. Private repos, other branches and older commits aren’t checked.</p>
+  <p>See public address and mail records (MX, SPF and DMARC) for the exact name you entered. If that name is an alias, the records of the name it points to are shown. This does not check mail delivery, test whether someone can fake your mail or check every setting.</p>
+  <p>GitHub is a small sample: from the first 20 recently updated public repos, it skips forks and checks up to 5 that you own. It looks at up to 10 recent commits from each repo’s default branch. It reads only each commit’s author email, not the committer, message or files. It hides the part before the @ sign and skips addresses linked to other GitHub accounts. An unlinked address may belong to a different contributor. Private repos, other branches and older commits aren’t checked.</p>
   <p>This is a snapshot of what was checked, not a guarantee that your site or projects are safe.</p>
   <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
 </main>

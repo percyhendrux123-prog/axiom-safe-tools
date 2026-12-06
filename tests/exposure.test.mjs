@@ -130,7 +130,13 @@ test('GitHub checks only the self-attested account’s owned public non-fork rep
       commit('someone-else@another.example.org', 'other'), commit('123+sample-owner@users.noreply.github.com', 'sample-owner')] },
   });
   const result = await exposure.snapshot(gitScope, { request });
-  assert.deepEqual(calls.map(({ url }) => new URL(url)).filter((url) => url.hostname === 'api.github.com').map((url) => url.pathname), [reposPath, commitsPath('good')]);
+  const urls = calls.map(({ url }) => new URL(url));
+  assert.ok(urls.every((url) => ['https://dns.google', 'https://api.github.com'].includes(url.origin)), 'no other origin contacted');
+  assert.deepEqual(urls.filter((url) => url.origin !== 'https://dns.google').map((url) => url.pathname), [reposPath, commitsPath('good')]);
+  for (const { options } of calls) {
+    assert.equal(options.method, 'GET'); assert.equal(options.credentials, 'omit');
+    assert.equal(options.redirect, 'error'); assert.equal(options.referrerPolicy, 'no-referrer');
+  }
   assert.equal(result.github.state, 'Checked sample');
   assert.equal(result.github.reposChecked, 1);
   assert.deepEqual(result.github.entries.map(({ display }) => display), ['…@myhost.attlocal.net', '…@example.org']);
@@ -192,7 +198,7 @@ test('cancelled lookups cannot start GitHub commit requests', async () => {
 
 test('the HTTPS header command uses exactly the validated root and no redirect, config, proxy or login', () => {
   assert.equal(exposure.headerCommand({ ...scope, domain: ' WWW.EXAMPLE.COM.' }),
-    "curl -q --head --proto '=https' --noproxy '*' --max-time 12 -- 'https://www.example.com/'");
+    "curl -q --head --proto '=https' --max-time 12 -- 'https://www.example.com/'");
   assert.throws(() => exposure.headerCommand({ ...scope, domain: "example.com' --foo" }), /domain/i);
   assert.throws(() => exposure.headerCommand({ ...scope, own: false }), /own/i);
 });

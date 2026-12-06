@@ -88,7 +88,7 @@ $('scope-form').addEventListener('submit', (event) => {
     $('status').focus();
     return;
   }
-  const destinations = [el('li', `Google Public DNS: public address and mail records for ${approved.domain}.`)];
+  const destinations = [el('li', `Google Public DNS: public address and mail records for ${approved.domain} and _dmarc.${approved.domain}.`)];
   if (approved.username) destinations.push(el('li', `GitHub: public repos and recent commits for ${approved.username}.`));
   $('destinations').replaceChildren(...destinations);
   $('header-command').textContent = headerCommand(approved);

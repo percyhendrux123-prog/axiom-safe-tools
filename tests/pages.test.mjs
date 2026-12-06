@@ -45,6 +45,9 @@ test('Exposure snapshot is discoverable and discloses its ownership and public-o
   assert.match(page, /only your own domain/i);
   assert.match(page, /Google Public DNS/);
   assert.match(page, /pasted headers stay on this device/i);
+  assert.match(page, /Don’t enter an internal or unpublished name/);
+  assert.match(page, /only each commit’s author email/);
+  assert.doesNotMatch(readFileSync(new URL('../exposure/exposure.js', import.meta.url), 'utf8'), /noproxy/);
   assert.match(page, /id="own"[^>]*type="checkbox"/);
 });
 

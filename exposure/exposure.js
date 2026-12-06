@@ -204,7 +204,7 @@ export async function snapshot(input, { request = globalThis.fetch, signal } = {
 
 export function headerCommand(input) {
   const { domain } = validateScope(input);
-  return `curl -q --head --proto '=https' --noproxy '*' --max-time 12 -- 'https://${domain}/'`;
+  return `curl -q --head --proto '=https' --max-time 12 -- 'https://${domain}/'`;
 }
 
 function parseHead(raw) {
