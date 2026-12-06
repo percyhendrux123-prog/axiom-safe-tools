@@ -1,7 +1,7 @@
 import { LIMITS } from './scan.js';
 
 const providers = [
-  ['OpenAI', 'https://platform.openai.com/settings/organization/limits', 'Check the key, project or organization that pays for it. In Spend, verify that Enforce a hard limit is on.'],
+  ['OpenAI', 'https://platform.openai.com/settings/organization/limits', 'Check the key, project or organization that pays for it. Under Spend, check the monthly budget. If your account shows a hard-limit option, verify it is on; if it only offers alerts, leave this unchecked.'],
   ['Anthropic (Claude)', 'https://platform.claude.com/spending/spend-limits', 'Check the monthly spend limit for the workspace or organization that pays for this key.'],
   ['Google (Gemini)', 'https://aistudio.google.com/spend', 'Select the right project in AI Studio and verify its Monthly spend cap. This control is experimental: charges can go over before it stops requests.'],
   ['xAI (Grok)', 'https://console.x.ai/team/default/billing', 'Select the right team. Under API spend management, check the invoiced limit and any prepaid auto top-up limit. An auto top-up limit by itself does not cap invoiced spend.'],

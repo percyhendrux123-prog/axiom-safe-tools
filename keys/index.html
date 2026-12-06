@@ -28,7 +28,7 @@
     <ol class="steps">
       <li>In the provider’s own dashboard, look at the names of your active API keys. Don’t reveal or copy the secret values. Find the project, workspace or team that pays for each key.</li>
       <li>Add a row here for each key. Pick a provider and what the key is for. We make a numbered name, so there’s nowhere to paste a value.</li>
-      <li>Use each row’s link to check the actual cap. A spending alert or a request limit is not a cap. Leave the box unchecked if you can’t confirm that paid requests will stop.</li>
+      <li>Use each row’s link to check the actual cap. A spending alert or a request limit is not a cap. Leave the box unchecked if you can’t confirm that paid requests will stop. Some caps stop requests only after a delay, so charges can go a little over, and one cap often covers every key in the same project or workspace.</li>
     </ol>
     <p class="hint">You check the provider settings yourself. This page can’t see or change your account. The checklist resets when you leave or reload.</p>
     <div id="checklist" hidden>
@@ -50,7 +50,7 @@
   <section aria-labelledby="scan-title">
     <h2 id="scan-title">2. Scan a folder you own</h2>
     <p>Choose a project folder or select a few files. To check your own public GitHub repo, use a local copy or go to your repo on GitHub and choose <b>Code → Download ZIP</b>. Unzip it first, then choose that folder. The scan doesn’t send, save or change your files.</p>
-    <p class="hint" id="scan-limits">Checks selected plain UTF-8 text files up to 512 KiB each, up to 1,000 files and 32 MiB read in total. In folder mode it skips <code>.git</code> and <code>node_modules</code>. It doesn’t inspect Git history or unopened archives. Lists up to 100 matching lines. No matches doesn’t mean a folder is safe.</p>
+    <p class="hint" id="scan-limits">Checks selected plain UTF-8 text files up to 512 KiB each, within the first 1,000 selected files (skipped files count toward that) and 32 MiB read in total. In folder mode it skips <code>.git</code> and <code>node_modules</code>. File names that share part of a found value are hidden too. It doesn’t inspect Git history or unopened archives. Lists up to 100 matching lines. No matches doesn’t mean a folder is safe.</p>
     <div id="scan-controls" hidden>
       <label class="check"><input id="owns-files" type="checkbox" autocomplete="off"> These files are mine to scan.</label>
       <input id="folder" type="file" webkitdirectory multiple hidden>

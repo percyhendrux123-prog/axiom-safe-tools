@@ -11,7 +11,7 @@ const RULES = [
 const MASK = '[value hidden]';
 const SKIP_DIRS = new Set(['.git', 'node_modules']);
 const PATH_LIMIT = 256;
-const PREFIX_LENGTH = 12; // No detection rule yields a key value shorter than this.
+const OVERLAP = 6; // A path sharing this many characters in a row with a found value is hidden.
 export const LIMITS = Object.freeze({ files: 1000, fileBytes: 512 * 1024, bytes: 32 * 1024 * 1024, findings: 100 });
 
 function pathOf(file) {
@@ -28,25 +28,27 @@ function maskedPath(path, pathContainsMatch) {
   }).join('/');
 }
 
-// Index paths, not raw matching values, to scrub repeats in other files' locations.
+// Index short windows of each path (case-insensitive), not raw matching values, so any
+// selected path sharing part of a found value can be hidden.
 function pathIndex(files, count) {
-  const prefixes = new Map();
+  const windows = new Map();
   for (let i = 0; i < count; i++) {
     const path = pathOf(files[i]);
     if (path.length > PATH_LIMIT) continue;
-    for (let start = 0; start <= path.length - PREFIX_LENGTH; start++) {
-      const prefix = path.slice(start, start + PREFIX_LENGTH);
-      if (!prefixes.has(prefix)) prefixes.set(prefix, new Set());
-      prefixes.get(prefix).add(path);
+    const lower = path.toLowerCase();
+    for (let start = 0; start <= lower.length - OVERLAP; start++) {
+      const part = lower.slice(start, start + OVERLAP);
+      if (!windows.has(part)) windows.set(part, new Set());
+      windows.get(part).add(path);
     }
   }
-  return prefixes;
+  return windows;
 }
 
 export async function scanSelection(files, { signal, limits = LIMITS } = {}) {
   const report = { checked: 0, skipped: 0, limited: false, findings: [] };
   const count = Math.min(files.length, limits.files);
-  const prefixes = pathIndex(files, count);
+  const windows = pathIndex(files, count);
   const sensitivePaths = new Set();
   const rows = [];
   let bytes = 0;
@@ -90,15 +92,10 @@ export async function scanSelection(files, { signal, limits = LIMITS } = {}) {
       for (const [label, rule] of RULES) {
         for (const match of line.matchAll(rule)) {
           kind ??= label;
-          const value = match[1] ?? match[0];
-          const candidates = prefixes.get(value.slice(0, PREFIX_LENGTH));
-          if (candidates) {
-            for (const candidate of candidates) {
-              if (candidate.includes(value)) {
-                sensitivePaths.add(candidate);
-                candidates.delete(candidate);
-              }
-            }
+          const value = (match[1] ?? match[0]).toLowerCase();
+          for (let start = 0; start <= value.length - OVERLAP; start++) {
+            const candidates = windows.get(value.slice(start, start + OVERLAP));
+            if (candidates) for (const candidate of candidates) sensitivePaths.add(candidate);
           }
         }
       }

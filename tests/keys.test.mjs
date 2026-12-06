@@ -114,3 +114,37 @@ test('Key leash is discoverable, keeps outbound data blocked and has no free-for
   for (const input of page.match(/<input\b[^>]*>/g)) assert.match(input, /type="(checkbox|file)"/);
   assert.doesNotMatch(page, /<textarea\b/);
 });
+
+test('a file name sharing only part of a found value is hidden', async () => {
+  const { scanSelection } = await import(modulePath);
+  const report = await scanSelection([new File(['API_KEY="OnlyDemo000000"'], 'OnlyDemo.txt')]);
+  assert.equal(report.findings.length, 1);
+  assert.match(report.findings[0].path, /hidden.*selected file 1/);
+  assert.ok(!JSON.stringify(report).includes('OnlyDemo'));
+  const mixed = await scanSelection([new File([fake], 'repo/NOTAREALfixture/demo.js')]);
+  assert.ok(!JSON.stringify(mixed).toLowerCase().includes('notarealfixture'));
+});
+
+test('a file name with no overlap stays readable', async () => {
+  const { scanSelection } = await import(modulePath);
+  const report = await scanSelection([new File([fake], 'settings.js')]);
+  assert.equal(report.findings[0].path, 'settings.js');
+});
+
+test('node_modules folders are skipped in folder mode', async () => {
+  const { scanSelection } = await import(modulePath);
+  const dep = new File([fake], 'index.js');
+  Object.defineProperty(dep, 'webkitRelativePath', { value: 'repo/node_modules/pkg/index.js' });
+  assert.deepEqual(await scanSelection([dep]), { checked: 0, skipped: 1, limited: false, findings: [] });
+});
+
+test('Key leash code makes no network calls and uses no browser storage', () => {
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  for (const f of ['../keys/page.js', '../keys/scan.js', '../keys/worker.js']) {
+    const code = read(f);
+    assert.doesNotMatch(code, /\b(fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|localStorage|sessionStorage|indexedDB|document\.cookie|caches)\b/, f);
+  }
+  const page = read('../keys/page.js');
+  assert.match(page, /addEventListener\('pagehide'/);
+  assert.match(page, /scan\?\.terminate\(\)/);
+});
