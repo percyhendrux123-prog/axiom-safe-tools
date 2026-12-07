@@ -1,0 +1,9 @@
+{
+  "name": "axiom-safe-tools",
+  "version": "0.1.0",
+  "description": "Guide to eight browser safety tools. Private inputs stay out of Grok.",
+  "author": { "name": "Deploy Axiom" },
+  "repository": "https://github.com/percyhendrux123-prog/axiom-safe-tools",
+  "license": "MIT",
+  "skills": "./grok-skills"
+}

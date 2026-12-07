@@ -13,6 +13,10 @@ Free tools for people who aren't technical. Each one is a plain web page that ru
 | **Clean agent browser** (`browser/`) | Before an AI agent clicks for you | Three steps for Chrome, Safari on Mac, or Edge: make a separate profile, sign out of bank and email, and turn off payment autofill, then check the agent can’t pay. Finish with a manual self-check. |
 | **Memory check-up** (`memory/`) | Your AI assistant’s saved memories | Find the memory settings in ChatGPT, Claude or Gemini. Paste selected entries to get line numbers and fixed-rule reasons for phrases that sound like instructions. |
 
+## Grok Build
+
+On Grok: `/safe-tools` helps you pick one of the bundled browser pages. The skill is opt-in and performs no checks itself. Open the page and enter material yourself, never in the agent chat. It adds no MCP server, automatic lookup, browser control, or protection against what an agent can do.
+
 ## How the privacy promise is kept
 
 - Every page has `default-src 'none'`. Pages without optional lookups have `connect-src 'none'`. Package check can connect only to `registry.npmjs.org`, `api.npmjs.org` and `pypi.org`; Exposure snapshot can connect only to `dns.google` and `api.github.com`. Both require an explicit second tap, use no credentials or referrer, reject redirects, and do not send or save pasted text. Google receives only the domain record queries. Optional GitHub requests use the entered username and the returned names of sampled owned public repos. Pasted headers are read in the browser and cleared after analysis; no server-side scanner or relay.
