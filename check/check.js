@@ -19,7 +19,7 @@ function render(r) {
     const d = el('div', 'flag');
     d.append(el('h3', null, f.label), el('p', null, f.why));
     const p = el('p', 'small');
-    p.append(f.id === 'lookalike' ? 'What we noticed: ' : 'Words that set this off: ');
+    p.append(f.id === 'lookalike' ? 'What we noticed: ' : f.id === 'long' ? 'What was read: ' : 'Words that set this off: ');
     for (const m of f.matches.slice(0, 6)) p.append(el('q', null, m));
     d.append(p);
     box.append(d);

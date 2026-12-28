@@ -121,3 +121,13 @@ test('only the two lookup tools can reach the network, and nothing navigates or 
     if (!['exposure/exposure.js', 'package/package.js'].includes(path)) assert.doesNotMatch(code, /fetch/i, path);
   }
 });
+
+test('a very long paste is cut, and the result says so', () => {
+  const started = performance.now();
+  const result = check({ text: 'a.'.repeat(500_000) });
+  assert.ok(performance.now() - started < 5000);
+  assert.equal(result.level, 'caution');
+  assert.equal(result.flags[0].id, 'long');
+  assert.equal(check({ text: 'hello there' }).level, 'none');
+  assert.ok(check({ text: 'Your code is needed, act now. ' + 'x '.repeat(40_000) }).flags.some((f) => f.id === 'long'));
+});

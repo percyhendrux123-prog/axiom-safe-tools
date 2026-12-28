@@ -4,6 +4,7 @@
 
 - Second look flags links written with letters from another alphabet (for example a Cyrillic "a" in a brand name). They were reported as no warning.
 - Second look no longer treats punctuation after a sender address as part of the domain.
+- Second look reads the first 50,000 characters of a very long paste and says so. It used to freeze the tab.
 - Photo Safe no longer says a HEIC, WebP or other file it cannot read has no hidden details.
 - Photo Safe removes thumbnails carried in the JPEG header and unrecognised JPEG blocks.
 - Photo Safe keeps only the PNG blocks that draw the picture, and reports data tucked after a PNG.

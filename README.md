@@ -44,7 +44,7 @@ On Grok: `/safe-tools` helps you pick one of the bundled browser pages. The skil
 - Memory check-up checks up to 20,000 characters for a small set of English phrases. It can miss directions, flag benign preferences, and can’t see or edit anything in the provider’s account.
 - The rules and wording are written for US readers (FTC reporting link, US bank habits).
 - Second look matches brand names loosely. It can flag a real site whose name contains a brand (`applebees.com`) or a brand's site in another country (`google.co.uk`). It knows a short list of brands and look-alike letters.
-- Second look has no length limit. 30,000 characters takes under a second, but a paste of more than 100,000 characters can freeze the tab for several seconds or longer.
+- Second look reads the first 50,000 characters and says so when there is more.
 - Photo Safe can read hidden details only in JPEG and PNG files. Other kinds are redrawn as a new JPEG. The clean copy keeps the color profile, which can carry a name of its own. On phones, Save opens the share sheet, and the app you pick there gets the copy.
 - These pages cannot stop your browser, keyboard or extensions from reading what you type or choose, for example through translation or sync. The security policy is set inside each page and depends on the browser enforcing it; it does not govern links you follow yourself.
 - The Pause card is not encrypted. Anyone using that browser can read it, and so can any other script served from the same web address if you host these pages alongside other things.
