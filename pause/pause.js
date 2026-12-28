@@ -8,9 +8,9 @@ let card = loadCard(store) || emptyCard();
 function numRow(entry, i) {
   const li = document.createElement('li');
   const name = document.createElement('input');
-  name.type = 'text'; name.placeholder = 'Name'; name.value = entry.name; name.setAttribute('aria-label', `Name ${i + 1}`);
+  name.type = 'text'; name.spellcheck = false; name.placeholder = 'Name'; name.value = entry.name; name.setAttribute('aria-label', `Name ${i + 1}`);
   const num = document.createElement('input');
-  num.type = 'tel'; num.placeholder = 'Phone number'; num.value = entry.number; num.setAttribute('aria-label', `Number ${i + 1}`);
+  num.type = 'tel'; num.spellcheck = false; num.placeholder = 'Phone number'; num.value = entry.number; num.setAttribute('aria-label', `Number ${i + 1}`);
   name.addEventListener('input', () => { card.numbers[i].name = name.value; });
   num.addEventListener('input', () => { card.numbers[i].number = num.value; });
   li.append(name, num);

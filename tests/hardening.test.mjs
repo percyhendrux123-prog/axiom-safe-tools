@@ -1,0 +1,123 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { check } from '../lib/rules.js';
+import * as photo from '../lib/photo.js';
+
+const { readMeta, stripLossless, describe, foundIntro } = photo;
+import { scanSelection } from '../keys/scan.js';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), 'utf8');
+const files = (ext) => readdirSync(root, { recursive: true })
+  .filter((p) => !/^(\.git|node_modules|tests|scripts)(\/|$)/.test(p) && p.endsWith(ext));
+const look = (input) => check(input).flags.find((f) => f.id === 'lookalike')?.matches ?? [];
+
+test('a link written with letters from another alphabet is flagged', () => {
+  for (const text of ['go to https://\u0430pple.com/login', 'visit p\u0430ypal.com now.', '(pay\u0440al.com)']) {
+    assert.match(look({ text }).join(), /another alphabet/, text);
+    assert.equal(check({ text }).level, 'stop', text);
+  }
+  for (const text of ['go to https://apple.com/login', '\u043e\u043d \u0437\u0434\u0435\u0441\u044c.\u0432\u0441\u0435', 'e.g. this... and that.']) {
+    assert.deepEqual(look({ text }), [], text);
+  }
+});
+
+test('punctuation after a real sender address is not read as part of the domain', () => {
+  for (const from of ['(a@chase.com)', 'a@chase.com, b@chase.com', 'Chase <a@chase.com>;', '"a@chase.com"']) {
+    assert.deepEqual(look({ from }), [], from);
+  }
+  assert.notDeepEqual(look({ from: '(a@chase-secure-login.com)' }), []);
+});
+
+const jpeg = (marker, data) => new Uint8Array([0xff, 0xd8, 0xff, marker, 0, data.length + 2, ...data, 0xff, 0xd9]);
+const jfif = (x, y, tail = '') => Buffer.from(`JFIF\0\x01\x02\0\0\x01\0\x01${x}${y}${tail}`, 'latin1');
+const kept = (bytes, text) => Buffer.from(stripLossless(bytes).bytes).includes(text);
+
+test('JPEG thumbnails and unknown blocks do not survive the clean copy', () => {
+  for (const [marker, data] of [
+    [0xe0, Buffer.from('JFXX\0SECRET')], [0xe0, jfif('\x01', '\x01', 'SECRET')],
+    [0xe0, jfif('\0', '\0', 'SECRET')], [0xf0, Buffer.from('SECRET')],
+  ]) {
+    assert.equal(kept(jpeg(marker, data), 'SECRET'), false, data.toString('latin1'));
+    assert.ok(describe(readMeta(jpeg(marker, data))).length);
+  }
+  const plain = jpeg(0xe0, jfif('\0', '\0'));
+  assert.deepEqual(stripLossless(plain).bytes, plain);
+});
+
+const chunk = (type, data = '') => {
+  const out = Buffer.alloc(12 + data.length);
+  out.writeUInt32BE(data.length, 0);
+  out.write(type, 4);
+  out.write(data, 8, 'latin1');
+  return out;
+};
+const png = (...parts) => new Uint8Array(Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), ...parts]));
+
+test('a PNG clean copy keeps only what draws the picture, and extra data is reported', () => {
+  const dirty = png(chunk('IHDR', '\0'.repeat(13)), chunk('caBX', 'OWNER'), chunk('prVt', 'PLACE'),
+    chunk('sRGB', '\0'), chunk('IEND'), Buffer.from('TRAILING'));
+  const meta = readMeta(dirty);
+  assert.ok(meta.blocks.includes('caBX') && meta.blocks.includes('prVt'));
+  assert.equal(meta.extraAfterEnd, 8);
+  assert.ok(describe(meta).some((line) => line.key === 'extra'));
+  const out = stripLossless(dirty);
+  const text = Buffer.from(out.bytes).toString('latin1');
+  for (const leak of ['OWNER', 'PLACE', 'TRAILING']) assert.ok(!text.includes(leak), leak);
+  assert.ok(text.includes('sRGB'));
+  assert.deepEqual(describe(readMeta(out.bytes)), []);
+});
+
+test('a kind of file the page cannot read is never reported as clean', () => {
+  for (const head of ['\0\0\0\x18ftypheic\0\0\0\0', 'RIFF\0\0\0\0WEBPVP8 ', 'GIF89a\0\0\0\0\0\0\0\0']) {
+    const lines = describe(readMeta(new Uint8Array(Buffer.from(head, 'latin1'))));
+    assert.deepEqual(lines.map((l) => l.key), ['unread']);
+    assert.match(foundIntro(lines), /can't check/);
+  }
+  assert.match(foundIntro([]), /^Good/);
+  assert.match(foundIntro([{ key: 'gps' }]), /place it was taken/);
+  assert.match(foundIntro([{ key: 'date' }]), /might not want to share/);
+  assert.match(read('photo/photo.js'), /foundIntro\(lines\)/);
+});
+
+test('a PGP private key block is reported', async () => {
+  const marker = ['-----BEGIN PGP', 'PRIVATE KEY BLOCK-----'].join(' ');
+  const report = await scanSelection([new File([marker], 'a.asc')]);
+  assert.equal(report.findings[0]?.kind, 'Private key marker');
+});
+
+test('typing boxes keep the browser from sending text to an online spell checker', () => {
+  for (const page of files('index.html')) {
+    for (const box of read(page).match(/<textarea\b[^>]*>|<input\b[^>]*type="text"[^>]*>/g) ?? []) {
+      assert.match(box, /spellcheck="false"/, `${page} ${box}`);
+    }
+  }
+  assert.equal(read('pause/pause.js').match(/spellcheck = false/g)?.length, 2);
+});
+
+test('every HTML file has a strict policy, including ones added later', () => {
+  const pages = files('.html');
+  assert.equal(pages.length, 9);
+  for (const page of pages) {
+    const policy = read(page).match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+    assert.ok(policy, page);
+    const rules = Object.fromEntries(policy.split(';').map((r) => r.trim().split(/ (.*)/).slice(0, 2)));
+    for (const name of ['default-src', 'form-action', 'base-uri']) assert.equal(rules[name], "'none'", `${page} ${name}`);
+    for (const name of ['script-src', 'worker-src', 'style-src', 'font-src', 'manifest-src']) {
+      if (rules[name]) assert.equal(rules[name], "'self'", `${page} ${name}`);
+    }
+    assert.doesNotMatch(policy, /unsafe|\*/, page);
+    // Nothing may appear before the policy that could already load something.
+    const before = read(page).split('Content-Security-Policy')[0];
+    assert.doesNotMatch(before, /<(script|link|img)\b/i, page);
+  }
+});
+
+test('only the two lookup tools can reach the network, and nothing navigates or loads remotely', () => {
+  for (const path of files('.js')) {
+    const code = read(path);
+    assert.doesNotMatch(code, /\bimport\s*\(|new Image\b|window\.open|location\s*=|location\.(href|assign|replace)|RTCPeerConnection|sendBeacon|XMLHttpRequest|WebSocket|EventSource|importScripts|serviceWorker|document\.cookie/, path);
+    if (!['exposure/exposure.js', 'package/package.js'].includes(path)) assert.doesNotMatch(code, /fetch/i, path);
+  }
+});

@@ -23,9 +23,9 @@
 
   <form id="form" novalidate>
     <label class="f" for="from">Who it says it's from <span class="small">(optional)</span></label>
-    <input type="text" id="from" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The name, email or number it came from">
+    <input type="text" id="from" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off" placeholder="The name, email or number it came from">
     <label class="f" for="text">The message</label>
-    <textarea id="text" placeholder="Paste the message here"></textarea>
+    <textarea id="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste the message here"></textarea>
     <div class="row">
       <button class="btn" type="submit">Check it</button>
       <button class="btn ghost" type="button" id="clear">Clear</button>
