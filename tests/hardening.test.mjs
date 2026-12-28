@@ -131,3 +131,56 @@ test('a very long paste is cut, and the result says so', () => {
   assert.equal(check({ text: 'hello there' }).level, 'none');
   assert.ok(check({ text: 'Your code is needed, act now. ' + 'x '.repeat(40_000) }).flags.some((f) => f.id === 'long'));
 });
+
+test('a link is judged by the name it leads to, however its dots are written', () => {
+  for (const dot of ['.', '\u3002', '\uff0e', '\uff61']) {
+    const text = `open https://s\u0430mple${dot}example.invalid/login`;
+    assert.equal(new URL(text.slice(5)).hostname, new URL('https://s\u0430mple.example.invalid').hostname);
+    assert.equal(check({ text }).level, 'stop', text);
+    assert.equal(check({ text: `open s\u0430mple${dot}example.invalid` }).level, 'stop', dot);
+  }
+  for (const text of ['https://me@s\u0430mple.example.invalid:8080/x', 'https:\\\\s\u0430mple.example.invalid', 'see (https://s\u0430mple.example.invalid)',
+    'https://example.invalid,https://s\u0430mple.example.invalid', 'https://s%D0%B0mple.example.invalid', 'or/s\u0430mple.example.invalid']) {
+    assert.equal(check({ text }).level, 'stop', text);
+  }
+  assert.match(look({ text: 'https://paypa1\u3002com/x' }).join(), /look like paypal/);
+});
+
+test('names inside a path or query are not where a link leads', () => {
+  for (const text of ['https://example.invalid/s\u0430mple.example.invalid', 'https://example.invalid?q=s\u0430mple.example.invalid',
+    'example.invalid/s\u0430mple.example.invalid', 'https://example.invalid#paypa1.com', 'https://\u0437\u0434\u0435\u0441\u044c.\u0432\u0441\u0435/']) {
+    assert.deepEqual(look({ text }), [], text);
+  }
+});
+
+test('long unbroken input is read in one pass', () => {
+  for (const n of [30_000, 50_000]) {
+    for (const [from, text] of [['x'.repeat(n), 'x.'.repeat(n / 2)], ['a@'.repeat(n / 2), 'x.com/'.repeat(n / 6)], ['a.'.repeat(n / 2) + '@', 'https://'.repeat(n / 8)],
+      ['@'.repeat(n), 'x'.repeat(n) + '.com'], ['a@' + 'b.'.repeat(n / 2), '.'.repeat(n)]]) {
+      const started = performance.now();
+      check({ from, text });
+      assert.ok(performance.now() - started < 400, `${from.slice(0, 4)} ${text.slice(0, 8)} ${n}: ${performance.now() - started} ms`);
+    }
+  }
+});
+
+test('a PNG palette name does not survive the clean copy', () => {
+  const dirty = png(chunk('IHDR', '\0'.repeat(13)), chunk('sPLT', 'LOCAL-PALETTE-NAME\0\x08'), chunk('IDAT', 'x'), chunk('IEND'));
+  assert.ok(describe(readMeta(dirty)).length);
+  const out = stripLossless(dirty);
+  assert.deepEqual(out.removed, ['sPLT']);
+  assert.ok(!Buffer.from(out.bytes).includes('LOCAL-PALETTE-NAME'));
+});
+
+test('the Adobe color number stays, and nothing else that block carries', () => {
+  for (const color of [0, 1, 2]) {
+    const plain = jpeg(0xee, Buffer.from(`Adobe\0d\0\0\0\0${String.fromCharCode(color)}`, 'latin1'));
+    assert.deepEqual(stripLossless(plain), { bytes: plain, removed: [] });
+    assert.deepEqual(describe(readMeta(plain)), []);
+    const stuffed = jpeg(0xee, Buffer.from(`Adobe\0dHIDE${String.fromCharCode(color)}SECRET`, 'latin1'));
+    assert.deepEqual(stripLossless(stuffed).bytes, plain);
+    assert.ok(describe(readMeta(stuffed)).length);
+  }
+  assert.equal(kept(jpeg(0xee, Buffer.from('Adobe\0dHIDE\0')), 'HIDE'), false);
+  assert.equal(kept(jpeg(0xee, Buffer.from('OtherSECRET!')), 'SECRET'), false);
+});
