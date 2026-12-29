@@ -13,6 +13,12 @@ Free tools for people who aren't technical. Each one is a plain web page that ru
 | **Clean agent browser** (`browser/`) | Before an AI agent clicks for you | Three steps for Chrome, Safari on Mac, or Edge: make a separate profile, sign out of bank and email, and turn off payment autofill, then check the agent can’t pay. Finish with a manual self-check. |
 | **Memory check-up** (`memory/`) | Your AI assistant’s saved memories | Find the memory settings in ChatGPT, Claude or Gemini. Paste selected entries to get line numbers and fixed-rule reasons for phrases that sound like instructions. |
 
+## Use it
+
+Open <https://deployaxiom.com/safe/>, or serve this folder yourself with `npm run preview` and open `http://127.0.0.1:8907`. Opening the HTML files straight from disk does not work, because browsers block the scripts.
+
+Example: paste "Hi Grandma, it's me. I lost my phone. Please send $500 by gift card today and don't tell Mom." into Second look. It says to stop, names three warning signs (money, secrecy, family on a new number) and tells you to call the person on the number you already have.
+
 ## Grok Build
 
 On Grok: `/safe-tools` helps you pick one of the bundled browser pages. The skill is opt-in and performs no checks itself. Open the page and enter material yourself, never in the agent chat. It adds no MCP server, automatic lookup, browser control, or protection against what an agent can do.
@@ -25,7 +31,7 @@ On Grok: `/safe-tools` helps you pick one of the bundled browser pages. The skil
 - The Pause card is saved only in the browser's local storage on that device, under one key, and can be deleted from the page.
 - Photo Safe cleans JPEG and PNG files without re-compressing them (it removes the hidden blocks and anything tucked after the picture). When you cover a spot, or the photo needs turning, it redraws the picture instead, which leaves every hidden detail behind. Either way it re-reads the saved copy and tells you what, if anything, is left.
 
-## Limits
+## Known limits
 
 - Pause card can't tell you who is really calling and can't stop a call. It only helps if you set it up before the scary call comes, and it is saved only on the phone or computer where you made it (clearing the browser or switching phones loses it, so print the card too).
 - Second look catches common tricks, not every trick. "No warning signs" never means safe.
@@ -37,11 +43,16 @@ On Grok: `/safe-tools` helps you pick one of the bundled browser pages. The skil
 - Clean agent browser is a manual guide, not a security barrier or a settings check. Browser autofill is separate from an agent’s checkout permissions or a store’s saved cards. If you can’t confine the agent to the profile or keep it from paying, don’t give it browser control.
 - Memory check-up checks up to 20,000 characters for a small set of English phrases. It can miss directions, flag benign preferences, and can’t see or edit anything in the provider’s account.
 - The rules and wording are written for US readers (FTC reporting link, US bank habits).
+- Second look matches brand names loosely. It can flag a real site whose name contains a brand (`applebees.com`) or a brand's site in another country (`google.co.uk`). It knows a short list of brands and look-alike letters.
+- Second look reads the first 50,000 characters and says so when there is more.
+- Photo Safe can read hidden details only in JPEG and PNG files. Other kinds are redrawn as a new JPEG. The clean copy keeps the color profile, which can carry a name of its own. On phones, Save opens the share sheet, and the app you pick there gets the copy.
+- These pages cannot stop your browser, keyboard or extensions from reading what you type or choose, for example through translation or sync. The security policy is set inside each page and depends on the browser enforcing it; it does not govern links you follow yourself.
+- The Pause card is not encrypted. Anyone using that browser can read it, and so can any other script served from the same web address if you host these pages alongside other things.
 
 ## Run it locally
 
 ```
-npm test           # all offline tests, including package, DNS, GitHub and header fixtures
+npm test           # all tests, run offline with Node 22 or newer
 npm run preview    # serves on http://127.0.0.1:8907
 ```
 

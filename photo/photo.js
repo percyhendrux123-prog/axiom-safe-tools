@@ -1,5 +1,5 @@
 // Photo Safe page. Reads and cleans the photo in this browser only. No network.
-import { readMeta, stripLossless, describe, detectFormat } from '../lib/photo.js';
+import { readMeta, stripLossless, describe, detectFormat, foundIntro } from '../lib/photo.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -51,16 +51,8 @@ function point(e) {
 function showFound() {
   const lines = describe(meta);
   const ul = $('found');
-  if (!lines.length) {
-    $('found-intro').textContent = 'Good: no hidden location, date or camera details were found in this file.';
-    ul.replaceChildren();
-  } else {
-    const gps = lines.some((l) => l.key === 'gps');
-    $('found-intro').textContent = gps
-      ? 'This file carries the place it was taken. Anyone who gets the file can find that spot. It also has:'
-      : 'This file carries details you might not want to share:';
-    ul.replaceChildren(...lines.map((l) => el('li', l.serious ? 'serious' : null, l.text)));
-  }
+  $('found-intro').textContent = foundIntro(lines);
+  ul.replaceChildren(...lines.map((l) => el('li', l.serious ? 'serious' : null, l.text)));
 }
 
 async function onFile(f) {
