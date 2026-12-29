@@ -144,7 +144,7 @@ test('a link is judged by the name it leads to, however its dots are written', (
     assert.equal(check({ text }).level, 'stop', text);
   }
   assert.match(look({ text: 'https://paypa1\u3002com/x' }).join(), /look like paypal/);
-  for (const text of ['https://paypal\u2603.invalid', 'paypal\u0939\u093f.invalid', 'open:paypa1.com:8080/x', 'example.invalid/x,https://paypa1.com', 'or/paypa1.com', '\u4f60\u597dpaypa1.com\u518d\u89c1']) {
+  for (const text of ['https://paypal\u2603.invalid', 'paypal\u0939\u093f.invalid', 'open:paypa1.com:8080/x', 'example.invalid/x,https://paypa1.com', 'https://example.invalid/a_(b),https://paypa1.com', '(https://example.invalid/a)paypa1.com', 'https://example.invalid/a_(https://paypa1.com)', 'or/paypa1.com', '\u4f60\u597dpaypa1.com\u518d\u89c1']) {
     assert.match(look({ text }).join(), /paypal/, text);
   }
 });
@@ -152,7 +152,7 @@ test('a link is judged by the name it leads to, however its dots are written', (
 test('names inside a path or query are not where a link leads', () => {
   for (const text of ['https://example.invalid/s\u0430mple.example.invalid', 'https://example.invalid?q=s\u0430mple.example.invalid',
     'example.invalid/s\u0430mple.example.invalid', 'https://example.invalid#paypa1.com', 'example.invalid:443/bit.ly', 'example.invalid/?u=https://bit.ly/x', 'example.invalid:443?u=https://paypa1.com',
-    'https://example.invalid/a,paypa1.com', 'https://\u0939\u093f\u0928\u094d\u0926\u0940.invalid/x', 'https://b\u00fccher.invalid/paypa1.com', 'https://\u2603.invalid', 'https://\u0437\u0434\u0435\u0441\u044c.\u0432\u0441\u0435/']) {
+    'https://example.invalid/a,paypa1.com', 'https://example.invalid/wiki/Link_(format)/bit.ly', '(see https://example.invalid/wiki/Link_(format)/bit.ly)', 'example.invalid/a_(b_(c))/paypa1.com', 'https://\u0939\u093f\u0928\u094d\u0926\u0940.invalid/x', 'https://b\u00fccher.invalid/paypa1.com', 'https://\u2603.invalid', 'https://\u0437\u0434\u0435\u0441\u044c.\u0432\u0441\u0435/']) {
     assert.deepEqual(look({ text }), [], text);
   }
 });
@@ -161,7 +161,7 @@ test('long unbroken input is read in one pass', () => {
   for (const n of [30_000, 50_000]) {
     for (const [from, text] of [['x'.repeat(n), 'x.'.repeat(n / 2)], ['a@'.repeat(n / 2), 'x.com/'.repeat(n / 6)], ['a.'.repeat(n / 2) + '@', 'https://'.repeat(n / 8)],
       ['@'.repeat(n), 'x'.repeat(n) + '.com'], ['', ','.repeat(n)], ['', '('.repeat(n) + 'https:'], ['', 'a/'.repeat(n / 2)], ['', ':1'.repeat(n / 2)], ['', 'a.b/,'.repeat(n / 5)],
-      ['', 'https://a,'.repeat(n / 10)], ['', '\\'.repeat(n)], ['', '\u2603'.repeat(n)], ['', '1.'.repeat(n / 2) + '/'], ['a@' + 'b.'.repeat(n / 2), '.'.repeat(n)]]) {
+      ['', 'https://a,'.repeat(n / 10)], ['', 'a.b/' + '(,'.repeat(n / 2)], ['', 'a.b/)'.repeat(n / 5)], ['', '\\'.repeat(n)], ['', '\u2603'.repeat(n)], ['', '1.'.repeat(n / 2) + '/'], ['a@' + 'b.'.repeat(n / 2), '.'.repeat(n)]]) {
       const started = performance.now();
       check({ from, text });
       assert.ok(performance.now() - started < 400, `${from.slice(0, 4)} ${text.slice(0, 8)} ${n}: ${performance.now() - started} ms`);
